@@ -1,6 +1,6 @@
 # Water Usage
 
-My secondary school final project, developed in 2023–2024 with Laravel 10, Blade and JavaScript. The interface combines Slovenian and English text.
+My high school final project, developed in 2023–2024 with Laravel 10, Blade and JavaScript.
 
 Choose Slovenia or Europe on the home page. Hover over a place to see its water use, then click to compare agricultural, household and industrial use. The Slovenian map also includes school pins. The home page ranks the top three schools by points.
 
