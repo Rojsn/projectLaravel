@@ -74,7 +74,12 @@
 
 
         .slo_text{
-            padding: 7% 10%;
+            padding: 3% 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem 3rem;
             text-align: center;
         }
 
@@ -117,13 +122,38 @@
         </div>
     </nav>
     <div class="info_container">
-        <div class="slo_text" style="margin-top: 7%">
+        <div class="slo_text">
+            <svg id="country-outline" role="img" aria-label="{{ $country->name }}"
+                 width="180" height="150" fill="#216652" style="display:none">
+                <path></path>
+            </svg>
             <div>
                 <h1>{{ $country->name }}</h1>
                 <p>{{ $country->info }}</p>
             </div>
         </div>
     
+        <script>
+            (async () => {
+                const outline = document.getElementById('country-outline');
+                const response = await fetch("{{ asset('images/europeSVG.svg') }}");
+                if (!response.ok) return;
+
+                const map = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+                const country = Array.from(map.querySelectorAll('path[name]')).find(
+                    path => path.getAttribute('name') === outline.getAttribute('aria-label')
+                );
+                if (!country) return;
+
+                const shape = outline.querySelector('path');
+                shape.setAttribute('d', country.getAttribute('d'));
+                outline.style.display = 'block';
+                const { x, y, width, height } = shape.getBBox();
+                const pad = Math.max(width, height) * 0.04;
+                outline.setAttribute('viewBox', `${x - pad} ${y - pad} ${width + 2 * pad} ${height + 2 * pad}`);
+            })().catch(console.error);
+        </script>
+
         <div class="chart-container">
             <canvas id="waterUsageChart"></canvas>
         </div>
@@ -221,6 +251,3 @@
 @include("demo-note")
 </body>
 </html>
-
-
-
