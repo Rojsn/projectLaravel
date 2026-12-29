@@ -12,11 +12,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <title>Region</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <link href="/bootstrap-5.3.2-dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
-    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/assets/chart.umd.js"></script>
     
 
     <style>
@@ -90,16 +89,16 @@
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link" href="home">Home</a>
+                        <a class="nav-link" href="/home">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Zemljevidi">Map</a>
+                        <a class="nav-link" href="/home#maps">Map</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Igrifikacija">Game</a>
+                        <a class="nav-link" href="/home#game">Game</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Contact">Contact</a>
+                        <a class="nav-link" href="/home#contact">Contact</a>
                     </li>
                 </ul>
                 <a href="#" class="btn btn-outline-light action_btn">Login</a>
@@ -259,7 +258,7 @@
         const svgElement = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         const pathElement = document.createElementNS("http://www.w3.org/2000/svg", "path");
 
-        pathElement.setAttribute("d", decodeURIComponent(pathData));
+        pathElement.setAttribute("d", pathData || '');
         svgElement.appendChild(pathElement);
 
         svgElement.setAttribute("baseprofile", "full");
@@ -279,6 +278,7 @@
         existingSVG.innerHTML = '';
         existingSVG.appendChild(svgElement);
     </script>
+@include("demo-note")
 </body>
 </html>
 

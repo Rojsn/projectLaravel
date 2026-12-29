@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <title>Interactive Map</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous"> 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script> 
+    <link href="/bootstrap-5.3.2-dist/css/bootstrap.min.css" rel="stylesheet"> 
+    <script src="/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script> 
     <link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
 
 
@@ -77,16 +77,16 @@
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link" href="home">Home</a>
+                        <a class="nav-link" href="/home">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Zemljevidi">Map</a>
+                        <a class="nav-link" href="/home#maps">Map</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Igrifikacija">Game</a>
+                        <a class="nav-link" href="/home#game">Game</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Contact">Contact</a>
+                        <a class="nav-link" href="/home#contact">Contact</a>
                     </li>
                 </ul>
                 <a href="#" class="btn btn-outline-light action_btn">Login</a>
@@ -94,7 +94,6 @@
         </div>
     </nav>
 
-    <?xml version="1.0"?>
     <div id="map-container">
         <svg baseprofile="tiny" fill="#B7DBF7" height="684" stroke="#216652" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" version="1.2" viewbox="0 0 1000 684" width="1000" xmlns="http://www.w3.org/2000/svg">
         <path class="allPaths" d="M654.7 528.1l0.5 0.4 2 2.9 1.4 0.5 1.9 1.3 1.4 3.2 0.1 2.2-0.5 2.6 0.3 2.1-0.8 0.8 0.7 2 0.2 1.9 1.2 2.2 1.2 1.1 1.3 2.4 1.6-0.2 1.3 1.1 0 1.1 1.1 1.8-0.8 2.6-1.7 0.8-1.2 3.1-0.3 2-0.6 0.5-1.9 0.3-1.7 1.3 1 2.2-0.9 0.7-0.3 1.5-0.7 0.7-2.7-0.9-0.7-2.5-1.7-2.7-4.9-2.6-1.2-1.1 0.4-1.5-0.1-1.4-1.4-2.4 0.3-2.6 0.8-2.2-0.3-2.7 0.1-2.1-0.7-2.9 0.5-2.1 0.9-1.3-0.2-2.2-1.5-1.1-1.6-0.2 0-3.1-0.3-0.6 1.7 0-1.7-2.8 3.2-5.3 1.1 0.3 0.8 2.1 3.4-1.2z" id="AL" name="Albania" fill="#B7DBF7">
@@ -262,7 +261,6 @@
         document.querySelectorAll(".allPaths").forEach(e => {
             e.addEventListener("click", function() {
                 const countryId = e.getAttribute("name");
-                window.location.href = `/countries/${countryId}`;
                 if(countryId === "Slovenia"){
                     window.location.href = `/map_slo`;
                 } else {
@@ -344,5 +342,6 @@
 */
     </script>
     
+@include("demo-note")
 </body>
 </html>

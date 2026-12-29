@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <title>Interactive Map</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script> 
+    <link href="/bootstrap-5.3.2-dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script> 
     <link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
 
 
@@ -133,16 +133,16 @@
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link" href="home">Home</a>
+                        <a class="nav-link" href="/home">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Zemljevidi">Map</a>
+                        <a class="nav-link" href="/home#maps">Map</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Igrifikacija">Game</a>
+                        <a class="nav-link" href="/home#game">Game</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Contact">Contact</a>
+                        <a class="nav-link" href="/home#contact">Contact</a>
                     </li>
                 </ul>
                 <a href="#" class="btn btn-outline-light action_btn">Login</a>
@@ -150,7 +150,6 @@
         </div>
     </nav>
 
-    <?xml version="1.0"?>
     <div id="map-container">
         <svg baseprofile="tiny" height="661" stroke="#216652" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" version="1.2" viewbox="0 0 1000 661" width="1000" xmlns="http://www.w3.org/2000/svg">
         <path class="allPaths" d="M404.9 455.4l0 5.5-1 4 0.6 2.1 2 0.4 2.1 0.9 5.5 4.2 5.9 8.8-5.5 1.7-5 4.1-8.5 3.1-12.9 2.2-7.2 1.6-11-10.4-7.8-12.7-2.5-5-0.3-4.7 0.6-3.8-2.5-4.7 5.6-1.7 7.2 2.6 3.8 2.8 2.3 1 1.6 1.2 2.2 0.2 2.6-0.1 3.6-3.1 1.6-3.6-0.4-6.4 2 0.6 0.7-0.9 0.3-2.1 2-3.3 6.5 6.5 1.4 3.8 4.5 5.2z" id="SVN1000" name="Velike Lašče" fill="#B7DBF7">
@@ -560,7 +559,6 @@
 <!-- ... (Your existing HTML code) ... -->
 
 <script>
-    const overlay = document.getElementById("overlay");
 
     const regionInfo = {};
 
@@ -622,7 +620,6 @@
                         modal.querySelector("p:nth-of-type(2)").textContent = `Points: ${school.points}`;
 
                         modal.style.display = "block";
-                        overlay.style.display = "block";
                     })
                     .catch(error => {
                         console.error("Error fetching school information:", error);
@@ -655,7 +652,6 @@
         closeModalBtn.addEventListener("click", function() {
             const modal = document.getElementById("schoolModal");
             modal.style.display = "none";
-            overlay.style.display = "none";
         });
 
         const regionsData = @json($regions);
@@ -761,7 +757,6 @@
                 modal.querySelector("p:nth-of-type(2)").textContent = `Description: ${schoolDescription}`;
 
                 modal.style.display = "block";
-                overlay.style.display = "block";
             });
 
             mapPin.addEventListener("mouseover", function(event) {
@@ -790,7 +785,6 @@
         closeModalBtn.addEventListener("click", function() {
             const modal = document.getElementById("schoolModal");
             modal.style.display = "none";
-            overlay.style.display = "none";
         });
     });
 
@@ -822,6 +816,7 @@ regionsData.forEach(region => {
 */
 
 </script>--}}
+@include("demo-note")
 </body>
 
 </html>

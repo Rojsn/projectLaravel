@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script> 
+    <link href="/bootstrap-5.3.2-dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="/bootstrap-5.3.2-dist/js/bootstrap.bundle.min.js"></script> 
 
     <title>Floating Navigation Bar</title>
     <link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
@@ -29,16 +29,16 @@
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link" href="home">Home</a>
+                        <a class="nav-link" href="/home">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Zemljevidi">Map</a>
+                        <a class="nav-link" href="/home#maps">Map</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Igrifikacija">Game</a>
+                        <a class="nav-link" href="/home#game">Game</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="Contact">Contact</a>
+                        <a class="nav-link" href="/home#contact">Contact</a>
                     </li>
                 </ul>
                 <a href="#" class="btn btn-outline-light action_btn">Login</a>
@@ -49,10 +49,10 @@
         <div class="navbar">
             <div class="logo"><a href="#">MySITE</a></div>
             <ul class="links">
-                <li><a href="hero">Home</a></li>
-                <li><a href="Zemljevidi">Map</a></li>
-                <li><a href="Igrifikacija">Game</a></li>
-                <li><a href="Contact">Contact</a></li>
+                <li><a href="/home">Home</a></li>
+                <li><a href="/home#maps">Map</a></li>
+                <li><a href="/home#game">Game</a></li>
+                <li><a href="/home#contact">Contact</a></li>
             </ul>
             <a href="#" class="action_btn">Login</a>  
             <div class="toggle_btn">
@@ -61,10 +61,10 @@
         </div>
 
         <div class="dropdown_menu">
-            <li><a href="hero">Home</a></li>
-            <li><a href="Zemljevidi">Zemljevidi</a></li>
-            <li><a href="Igrifikacija">Igrifikacija</a></li>
-            <li><a href="Contact">Contact</a></li>
+            <li><a href="/home">Home</a></li>
+            <li><a href="/home#maps">Zemljevidi</a></li>
+            <li><a href="/home#game">Igrifikacija</a></li>
+            <li><a href="/home#contact">Contact</a></li>
             <li><a href="#" class="action_btn">Login</a></li>
         </div>
     --}}
@@ -167,7 +167,7 @@
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="summary">
+                    <div id="maps" class="summary">
                         <div class="slovenia-summary">
                             <p>Poraba vode v Sloveniji se je zaradi inovativnih prizadevanj za varčevanje bistveno zmanjšala. Kliknite spodaj, da izveste več!</p>
                             <a href="{{ route('map_slo') }}" class="btn btn-custom">Slovenija</a>
@@ -184,7 +184,7 @@
 
     <div class="spacer layer2"></div>
 
-    <div class="container game-section">
+    <div id="game" class="container game-section">
         <div class="row align-items-center">
             <div class="col-md-6">
                 <div class="content-left text-center">
@@ -291,6 +291,7 @@
         });
 
     </script>
+@include("demo-note")
 </body>
 </html>
 

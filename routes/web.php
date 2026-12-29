@@ -24,6 +24,7 @@ use App\Http\Controllers\CountryController;
 */
 
 
+Route::redirect('/', '/home');
 Route::get('/home', [SchoolController::class, 'topSchools'])->name('home');
 /*
 Route::get('/map_eu', function () {
@@ -39,7 +40,7 @@ Route::get('/map_slo', function () {
 })->name('map_slo');*/
 
 Route::get('/rmu', function () {
-    return view('rmu');
+    return view('rmu', ['schools' => App\Models\School::all()]);
 })->name('rmu');
 
 //Route::get('/countries/{id}', [CountryController::class, 'show'])->name('countries.show');
@@ -48,7 +49,7 @@ Route::get('/countries/{name}', [CountryController::class, 'show'])->name('count
 Route::get('/get-all-country-info', [CountryController::class, 'getAllCountryInfo']);
 
 Route::get('/get-region-info/{regionName}', [RegionController::class, 'getRegionInfoByName'])->name('regions.getRegionInfoByName');
-Route::get('/calculate-total-water-usage', [RegionController::class, 'calculateTotalWaterUsage']);
+Route::get('/calculate-total-water-usage', fn () => response()->json(['total' => RegionMonthlyUsage::sum('agriculture_usage') + RegionMonthlyUsage::sum('domestic_usage') + RegionMonthlyUsage::sum('industrial_usage')]));
 Route::get('/get-all-region-info', [RegionController::class, 'getAllRegionInfo']);
 Route::get('/showSLO/{regionName}', [ChartController::class, 'showSLO'])->name('showSLO');
 Route::get('/map_slo', [RegionController::class, 'regionColor'])->name('map_slo');
