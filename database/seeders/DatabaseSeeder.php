@@ -38,7 +38,7 @@ class DatabaseSeeder extends Seeder
             foreach ($this->names('map_eu', 'path') as $name) {
                 $values = $this->sample($name, 0, 10);
                 DB::table('countries')->insert($values + [
-                    'name' => $name, 'info' => 'Demo: '.array_sum($values).' L',
+                    'name' => $name, 'info' => $name . ': ' . array_sum($values) . ' L',
                 ]);
             }
 
@@ -51,7 +51,7 @@ class DatabaseSeeder extends Seeder
                     $monthly[] = $values + ['month' => date('F', mktime(12, 0, 0, $i, 1, 2024))];
                 }
                 $id = DB::table('regions')->insertGetId([
-                    'name' => $name, 'info' => "Demo: $total L", 'points' => 0,
+                    'name' => $name, 'info' => "$name: $total L", 'points' => 0,
                 ]);
                 foreach ($monthly as $row) {
                     DB::table('region_monthly_usage')->insert($row + ['region_id' => $id]);
